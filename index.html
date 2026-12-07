@@ -494,6 +494,7 @@
       .section-title { font-size: clamp(1.6rem, 5vw, 2.4rem); }
       .booking-section { padding: 3rem 1.25rem; }
       #inlineCalWidget { min-width: unset !important; width: 100% !important; }
+      .af-row { grid-template-columns: 1fr !important; }
       .compare-table { font-size: 0.78rem; }
       .compare-table th, .compare-table td { padding: 0.6rem 0.75rem; }
       .nav-actions .btn-primary { font-size: 0.75rem; padding: 0.55rem 1rem; }
@@ -1644,11 +1645,17 @@
     </div>
     <div style="max-width:560px;margin:0 auto;background:var(--white);border-radius:var(--radius-lg);padding:2.5rem;box-shadow:var(--shadow-card);border:1px solid rgba(26,39,68,0.07);" class="fade-up">
       <div id="assess-form">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
+        <div class="af-row" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
+          <div>
+            <label style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-soft);display:block;margin-bottom:0.4rem;">Parent&rsquo;s Name</label>
+            <input id="af-parent" type="text" autocomplete="name" placeholder="e.g. Priya" style="width:100%;padding:0.8rem;border:1.5px solid #e0ddd6;border-radius:10px;font-size:0.9rem;font-family:inherit;color:var(--navy);outline:none;box-sizing:border-box;" />
+          </div>
           <div>
             <label style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-soft);display:block;margin-bottom:0.4rem;">Child&rsquo;s Name</label>
             <input id="af-name" type="text" placeholder="e.g. Arjun" style="width:100%;padding:0.8rem;border:1.5px solid #e0ddd6;border-radius:10px;font-size:0.9rem;font-family:inherit;color:var(--navy);outline:none;box-sizing:border-box;" />
           </div>
+        </div>
+        <div class="af-row" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
           <div>
             <label style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-soft);display:block;margin-bottom:0.4rem;">Grade</label>
             <select id="af-grade" style="width:100%;padding:0.8rem;border:1.5px solid #e0ddd6;border-radius:10px;font-size:0.9rem;font-family:inherit;color:var(--navy);outline:none;background:white;box-sizing:border-box;">
@@ -1659,18 +1666,18 @@
               <option>Grade 10</option><option>Grade 11</option><option>Grade 12</option>
             </select>
           </div>
-        </div>
-        <div style="margin-bottom:1rem;">
-          <label style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-soft);display:block;margin-bottom:0.4rem;">Subject</label>
-          <select id="af-subject" style="width:100%;padding:0.8rem;border:1.5px solid #e0ddd6;border-radius:10px;font-size:0.9rem;font-family:inherit;color:var(--navy);outline:none;background:white;box-sizing:border-box;">
-            <option value="">Select subject</option>
-            <option>Mathematics</option><option>English</option><option>Telugu</option>
-            <option>Hindi</option><option>Sanskrit</option><option>AI for Kids</option>
-            <optgroup label="Special class (1:1)">
-              <option>Special class: Algebra</option><option>Special class: Geometry</option><option>Special class: Trigonometry</option>
-              <option>Special class: Precalculus</option><option>Special class: Calculus</option><option>Special class: SAT/ACT Math</option>
-            </optgroup>
-          </select>
+          <div>
+            <label style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-soft);display:block;margin-bottom:0.4rem;">Subject</label>
+            <select id="af-subject" style="width:100%;padding:0.8rem;border:1.5px solid #e0ddd6;border-radius:10px;font-size:0.9rem;font-family:inherit;color:var(--navy);outline:none;background:white;box-sizing:border-box;">
+              <option value="">Select subject</option>
+              <option>Mathematics</option><option>English</option><option>Telugu</option>
+              <option>Hindi</option><option>Sanskrit</option><option>AI for Kids</option>
+              <optgroup label="Special class (1:1)">
+                <option>Special class: Algebra</option><option>Special class: Geometry</option><option>Special class: Trigonometry</option>
+                <option>Special class: Precalculus</option><option>Special class: Calculus</option><option>Special class: SAT/ACT Math</option>
+              </optgroup>
+            </select>
+          </div>
         </div>
         <div style="margin-bottom:1rem;">
           <label style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-soft);display:block;margin-bottom:0.4rem;">Parent WhatsApp Number</label>
@@ -1701,7 +1708,7 @@
   <div class="booking-inner container">
     <div class="booking-info fade-up">
       <div class="section-label">Book Your Spot</div>
-      <h2 class="section-title">Your first class<br /><em>is completely free</em></h2>
+      <h2 class="section-title">Demo class<br /><em>is completely free</em></h2>
       <p class="section-intro">Pick a subject or a special class (Algebra, Calculus and more), then choose a time that works for your family. No payment required upfront.</p>
       <div class="booking-perks">
         <div class="booking-perk">
@@ -1730,7 +1737,7 @@
     </div>
     <div class="fade-up">
       <div class="cal-embed-wrap">
-        <div id="inlineCalWidget" style="min-width:320px;height:680px;"></div>
+        <div id="inlineCalWidget" style="min-width:320px;min-height:680px;"></div>
       </div>
       <p style="text-align:center;font-size:0.75rem;color:var(--text-soft);margin-top:0.75rem;">Scheduling powered by Cal.com &middot; Meetings held on Google Meet</p>
     </div>
@@ -1889,6 +1896,7 @@ Cal.ns['free-demo']('ui', { hideEventTypeDetails: false, layout: 'month_view' })
 
   // Assessment form
   function submitAssessmentForm() {
+    var parent = document.getElementById('af-parent').value.trim();
     var name = document.getElementById('af-name').value.trim();
     var grade = document.getElementById('af-grade').value;
     var subject = document.getElementById('af-subject').value;
@@ -1902,7 +1910,7 @@ Cal.ns['free-demo']('ui', { hideEventTypeDetails: false, layout: 'month_view' })
     }
     var time = 'Choosing a slot on the TutorKlub calendar';
     var err = document.getElementById('af-error');
-    if (!name || !grade || !subject || !phone || !time) {
+    if (!parent || !name || !grade || !subject || !phone || !time) {
       err.textContent = 'Please fill in all fields.';
       err.style.display = 'block';
       return;
@@ -1918,6 +1926,7 @@ Cal.ns['free-demo']('ui', { hideEventTypeDetails: false, layout: 'month_view' })
       'Hello TutorKlub,\n\n' +
       'I would like to request a free assessment for my child.\n\n' +
       '*Free Assessment Request*\n' +
+      'Parent\'s name: ' + parent + '\n' +
       'Child\'s name: ' + name + '\n' +
       'Grade: ' + grade + '\n' +
       'Subject: ' + subject + '\n' +
@@ -1931,7 +1940,7 @@ Cal.ns['free-demo']('ui', { hideEventTypeDetails: false, layout: 'month_view' })
       fetch('/api/assessment-request', {
         method: 'POST', keepalive: true,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: name, grade: grade, subject: subject, phone: phone, time: time,
+        body: JSON.stringify({ parent: parent, name: name, grade: grade, subject: subject, phone: phone, time: time,
           website: document.getElementById('af-website').value })
       }).catch(function(){});
     } catch (e) {}
@@ -1943,8 +1952,8 @@ Cal.ns['free-demo']('ui', { hideEventTypeDetails: false, layout: 'month_view' })
         Cal.ns.assess('inline', {
           elementOrSelector: '#assessCalWidget',
           calLink: 'tutorklub/free-demo',
-          config: { layout: 'month_view', name: name,
-            notes: 'Child: ' + name + ' | ' + grade + ' | ' + subject + ' | Parent WhatsApp: ' + phone }
+          config: { layout: 'month_view', name: parent,
+            notes: 'Parent: ' + parent + ' | Child: ' + name + ' | ' + grade + ' | ' + subject + ' | Parent WhatsApp: ' + phone }
         });
       }
     } catch (e) {}

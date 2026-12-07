@@ -2,7 +2,7 @@
 // Emails each Free Assessment request from tutorklub.com to the tutor inbox via Resend.
 // Needs RESEND_API_KEY in this Vercel project. Optional: TUTOR_EMAIL (default tutor@tutorklub.com).
 
-const LIMITS = { name: 60, grade: 20, subject: 40, phone: 25, time: 40 };
+const LIMITS = { parent: 60, name: 60, grade: 20, subject: 40, phone: 25, time: 40 };
 
 function clean(v, max) {
   return String(v == null ? "" : v).replace(/[\r\n\t]+/g, " ").trim().slice(0, max);
@@ -32,11 +32,11 @@ module.exports = async function handler(req, res) {
   const when = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" });
   const waDigits = d.phone.replace(/[^0-9]/g, "");
   const title = `Assessment call – ${d.name}, ${d.grade} ${d.subject}`;
-  const details = `Parent WhatsApp: ${d.phone}\nBest time: ${d.time}\nRequested: ${when} IST\nSource: tutorklub.com Free Assessment form`;
+  const details = `Parent: ${d.parent || "—"}\nParent WhatsApp: ${d.phone}\nBest time: ${d.time}\nRequested: ${when} IST\nSource: tutorklub.com Free Assessment form`;
   const calUrl = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
     "&text=" + encodeURIComponent(title) + "&details=" + encodeURIComponent(details);
 
-  const rows = [["Child's name", d.name], ["Grade", d.grade], ["Subject", d.subject],
+  const rows = [["Parent's name", d.parent || "—"], ["Child's name", d.name], ["Grade", d.grade], ["Subject", d.subject],
     ["Parent WhatsApp", d.phone], ["Best time to contact", d.time], ["Requested", when + " IST"]]
     .map(([k, v]) => `<tr><td style="padding:6px 14px 6px 0;color:#5a6478">${k}</td><td style="padding:6px 0;font-weight:700;color:#1a2744">${esc(v)}</td></tr>`)
     .join("");
